@@ -87,7 +87,7 @@
 
     var text = document.createElement('p');
     text.className = 'cc-text';
-    text.textContent = 'I use Google Analytics cookies to see which pages and links get used. They are only set if you accept.';
+    text.textContent = 'This site uses cookies for measurement and to improve the website.';
 
     var row = document.createElement('div');
     row.className = 'cc-row';
