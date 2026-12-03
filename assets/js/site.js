@@ -1,7 +1,19 @@
 // datawithejaz.com site script (v9 build, December 2026).
 // 1. Scroll reveal  2. Status strip auto-hide  3. Invite form  4. Copy buttons
+// 5. Click tracking (GA4 events, only after cookie consent)
 (function () {
   'use strict';
+
+  // Sends one GA4 event, "key_link_click". window.dweTrack lives in gtag.js
+  // and does nothing unless the visitor accepted cookies.
+  function track(name, position, url) {
+    if (typeof window.dweTrack !== 'function') return;
+    window.dweTrack('key_link_click', {
+      link_name: name,
+      link_position: position || '',
+      link_url: (url || '').replace(/[?&]utm_.*$/, '')   // UTM tags dropped: GA4 cuts values at 100 characters
+    });
+  }
 
   // ---------- 1. Scroll reveal ----------
   // Adds .in to .reveal elements as they scroll into view.
@@ -77,7 +89,11 @@
       })
         .then(function (res) { return res.json().then(function (json) { return { ok: res.ok, json: json }; }); })
         .then(function (r) {
-          if (r.ok && r.json && r.json.success) { form.reset(); showDone(); }
+          if (r.ok && r.json && r.json.success) {
+            form.reset();
+            showDone();
+            track('invite_form_sent', 'speaking_invite_form', window.location.pathname);
+          }
           else { throw new Error('not sent'); }
         })
         .catch(function () {
@@ -101,5 +117,18 @@
         setTimeout(function () { btn.textContent = label; btn.classList.remove('done'); }, 1800);
       });
     });
+  });
+
+  // ---------- 5. Click tracking ----------
+  // Any element with data-track="name" (and data-track-pos="where on the page")
+  // sends a key_link_click event. One listener covers every page.
+  document.addEventListener('click', function (e) {
+    var el = e.target.closest ? e.target.closest('[data-track]') : null;
+    if (!el) return;
+    track(
+      el.getAttribute('data-track'),
+      el.getAttribute('data-track-pos'),
+      el.getAttribute('href') || window.location.pathname
+    );
   });
 })();
