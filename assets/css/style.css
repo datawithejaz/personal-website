@@ -203,6 +203,10 @@ h3 { font-weight: 700; letter-spacing: -.015em; line-height: 1.15; }
 }
 .robo.robo-solo { grid-template-columns: 1fr; }
 .robo.robo-solo img { aspect-ratio: 3 / 2; }
+/* Karachi study circle photo collage: four tilted prints in a 2x2 grid */
+.circle-photos { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 26px 20px; }
+.circle-photos .pc figcaption { font-size: .85rem; padding-top: 8px; }
+.circle-photos .pc .role-badge { z-index: 2; }
 .story .story-first { font-size: 1.3rem; font-weight: 500; }
 .story .story-last { margin-top: 24px; padding: 20px 22px; background: var(--ink); color: #fff; border-radius: var(--radius); font-size: 1.2rem; font-weight: 500; }
 
