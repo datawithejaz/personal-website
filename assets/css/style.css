@@ -38,6 +38,8 @@ ul, ol { padding: 0; list-style: none; }
 
 :focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; border-radius: 4px; }
 .dark :focus-visible, .poster-name :focus-visible, .act-3 :focus-visible, .act-ai :focus-visible, .contact :focus-visible, .status :focus-visible, .foot :focus-visible { outline-color: #fff; }
+/* Coral blocks: cobalt and white rings fall under 3:1 on coral, ink is 6.3:1 */
+.wwm-inner :focus-visible, .act-1 :focus-visible, .t3 :focus-visible, .rb-pink :focus-visible, .c-c :focus-visible { outline-color: var(--ink); }
 
 .wrap { width: 100%; max-width: var(--maxw); margin-inline: auto; padding-inline: var(--gutter); }
 
@@ -63,7 +65,7 @@ ul, ol { padding: 0; list-style: none; }
 .btn-light:hover { background: var(--coral); }
 
 /* Nav */
-.nav { position: sticky; top: 0; z-index: 50; background: rgba(250, 246, 239, .96); border-bottom: 1px solid var(--line); }
+.nav { position: sticky; top: 0; z-index: 50; background: var(--bg); border-bottom: 1px solid var(--line); }
 .nav-inner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 16px; padding-block: 12px; }
 .brand { display: inline-flex; align-items: center; gap: 10px; font-weight: 700; font-size: 1.15rem; text-decoration: none; letter-spacing: -.01em; }
 .brand-dot { width: 14px; height: 14px; border-radius: 50%; background: var(--cobalt); box-shadow: 7px 0 0 -2px var(--coral); margin-right: 6px; }
@@ -141,7 +143,7 @@ h3 { font-weight: 700; letter-spacing: -.015em; line-height: 1.15; }
 .career dt { font: 500 .8rem/1.4 var(--mono); text-transform: uppercase; letter-spacing: .08em; color: var(--cobalt); }
 .career dd { font-size: 1.1rem; }
 .foot-link { margin-top: 22px; font-weight: 500; }
-.foot-link a { color: var(--cobalt); text-underline-offset: 4px; text-decoration-thickness: 2px; }
+.foot-link a { color: var(--cobalt); text-underline-offset: 4px; text-decoration-thickness: 2px; padding-block: 4px; }
 .foot-link a:hover { color: var(--coral-deep); }
 
 /* Talks */
@@ -225,7 +227,7 @@ a.bcard .go::after { content: " \2192"; }
 
 .foot { background: var(--ink); color: #E8E5DD; padding-block: 28px; }
 .foot-inner { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; }
-.foot a { color: #fff; text-underline-offset: 4px; }
+.foot a { color: #fff; text-underline-offset: 4px; padding-block: 4px; }
 .foot .small { color: #BDBAB0; font-size: .9rem; }
 
 /* Scroll reveal (only when JS is on) */
@@ -297,7 +299,7 @@ a.bcard .go::after { content: " \2192"; }
    ========================================================== */
 
 /* Nav: current page, and the invite button keeps one line */
-.nav-links a[aria-current="page"] { border-color: var(--coral); }
+.nav-links a[aria-current="page"] { border-color: var(--coral-deep); }
 .nav .btn-sm { white-space: nowrap; }
 @media (max-width: 380px) { .nav-links { gap: 16px; } .brand { font-size: 1.05rem; } }
 
@@ -309,7 +311,7 @@ a.bcard .go::after { content: " \2192"; }
 
 /* Section footer link ("See talks and topics") */
 .more { margin-top: 30px; font-weight: 500; }
-.more a { color: var(--cobalt); text-underline-offset: 4px; text-decoration-thickness: 2px; }
+.more a { color: var(--cobalt); text-underline-offset: 4px; text-decoration-thickness: 2px; padding-block: 4px; }
 .more a::after { content: " \2192"; }
 .more a:hover { color: var(--coral-deep); }
 .dark .more a { color: var(--cobalt-soft); }
@@ -517,6 +519,6 @@ a.shot-card .go::after { content: " \2192"; }
 }
 .cc-btn:hover { background: var(--cobalt); border-color: var(--cobalt); }
 @media (max-width: 519px) { .cc-row { flex: 1 1 100%; } .cc-btn { flex: 1 1 0; } }
-.cookie-btn { font: inherit; color: #fff; background: none; border: 0; padding: 0; margin-left: 14px; text-decoration: underline; text-underline-offset: 4px; cursor: pointer; }
+.cookie-btn { font: inherit; color: #fff; background: none; border: 0; padding: 4px 0; margin-left: 14px; text-decoration: underline; text-underline-offset: 4px; cursor: pointer; }
 .cookie-btn[hidden] { display: none; }
 @media print { .cc { display: none; } }
