@@ -350,6 +350,15 @@ a.bcard .go::after { content: " \2192"; }
 .talk-meta ul { display: grid; gap: 6px; }
 .talk-meta li { position: relative; padding-left: 16px; }
 .talk-meta li::before { content: ""; position: absolute; left: 0; top: .62em; width: 7px; height: 7px; border-radius: 50%; background: var(--coral); }
+/* Topic cards on /speaking: sit below the talks list and photos, 3 + 2 layout for five cards on wider screens */
+.topics-head { margin-top: 64px; }
+.topics-head h3 { font-size: clamp(1.8rem, 5vw, 2.75rem); line-height: 1; letter-spacing: -.03em; color: #fff; margin-bottom: 14px; }
+.topic-cards .talk:nth-child(4) { border-top-color: var(--coral); }
+@media (min-width: 720px) {
+  .topic-cards { grid-template-columns: repeat(6, 1fr); }
+  .topic-cards .talk { grid-column: span 2; }
+  .topic-cards .talk:nth-child(n+4) { grid-column: span 3; }
+}
 .slot-body .quote { display: block; margin-top: 4px; color: #D6D3CB; font-style: italic; }
 .slot-watch { display: inline-block; margin-top: 8px; color: var(--cobalt-soft); font-weight: 500; text-underline-offset: 4px; text-decoration-thickness: 2px; }
 .slot-watch::after { content: " \2192"; }
