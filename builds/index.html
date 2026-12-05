@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Builds | Ejaz Ahmed</title>
-<meta name="description" content="Side projects by Ejaz Ahmed: 3D maps of London, a driving game, a gallery of AI marketing myths and an event monitor.">
+<meta name="description" content="Builds by Ejaz Ahmed from the last year: AI apps, marketing automations and side projects, from a marketing SQL lab to 3D maps of London.">
 <link rel="canonical" href="https://datawithejaz.com/builds/">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://datawithejaz.com/builds/">
 <meta property="og:title" content="Builds | Ejaz Ahmed">
-<meta property="og:description" content="Side projects by Ejaz Ahmed: 3D maps of London, a driving game, a gallery of AI marketing myths and an event monitor.">
+<meta property="og:description" content="Builds by Ejaz Ahmed from the last year: AI apps, marketing automations and side projects, from a marketing SQL lab to 3D maps of London.">
 <meta property="og:image" content="https://datawithejaz.com/assets/speaker-kit/ejaz-ahmed-headshot.jpg">
 <meta name="twitter:card" content="summary">
 <meta name="author" content="Ejaz Ahmed">
@@ -46,30 +46,94 @@
   <div class="wrap">
     <p class="eyebrow">Builds</p>
     <h1>Things I've built</h1>
-    <p class="lead">Side projects about London, events and AI marketing.</p>
+    <p class="lead">AI apps, automations and side projects from the last year, many of them about ad measurement.</p>
   </div>
 </section>
 
-<section class="section" aria-label="Projects">
+<section class="section" aria-label="Builds">
   <div class="wrap">
-    <div class="build-list">
-      <a class="shot-card reveal" href="https://london-3d.vercel.app/?utm_source=datawithejaz.com&amp;utm_medium=referral&amp;utm_campaign=builds_page&amp;utm_content=london_3d" rel="noopener" data-track="london_3d" data-track-pos="builds_page">
-        <img src="/assets/images/site/build-london-3d.webp" width="960" height="600" loading="lazy" alt="Screenshot of London in 3D">
-        <div class="shot-body"><h2>London in 3D</h2><p>An interactive 3D map of London's landmarks.</p><span class="go">london-3d.vercel.app</span></div>
-      </a>
-      <a class="shot-card reveal" href="https://mind-the-map-london.vercel.app/?utm_source=datawithejaz.com&amp;utm_medium=referral&amp;utm_campaign=builds_page&amp;utm_content=mind_the_map" rel="noopener" data-track="mind_the_map" data-track-pos="builds_page">
-        <img src="/assets/images/site/build-mind-the-map.webp" width="960" height="600" loading="lazy" alt="Screenshot of Mind the Map">
-        <div class="shot-body"><h2>Mind the Map</h2><p>A London driving game.</p><span class="go">mind-the-map-london.vercel.app</span></div>
-      </a>
-      <a class="shot-card reveal" href="https://museum-of-ai-hype.vercel.app/?utm_source=datawithejaz.com&amp;utm_medium=referral&amp;utm_campaign=builds_page&amp;utm_content=museum_of_ai_hype" rel="noopener" data-track="museum_of_ai_hype" data-track-pos="builds_page">
-        <img src="/assets/images/site/build-museum-of-ai-hype.webp" width="960" height="600" loading="lazy" alt="Screenshot of Museum of AI Hype">
-        <div class="shot-body"><h2>Museum of AI Hype</h2><p>A walk-through 3D gallery of AI marketing myths.</p><span class="go">museum-of-ai-hype.vercel.app</span></div>
-      </a>
-      <a class="shot-card reveal" href="https://github.com/datawithejaz/luma-monitor" rel="noopener" data-track="luma_monitor" data-track-pos="builds_page">
-        <img src="/assets/images/site/build-luma-monitor.webp" width="960" height="600" loading="lazy" alt="Diagram of the Lu.ma event monitor: fetch, filter, diff, email, save">
-        <div class="shot-body"><h2>Lu.ma event monitor</h2><p>Emails me the moment a London tech event I care about is announced.</p><span class="go">github.com/datawithejaz/luma-monitor</span></div>
-      </a>
+    <div class="filter" role="group" aria-label="Show builds by type" data-filter hidden>
+      <button type="button" class="filter-btn" aria-pressed="true" data-filter-btn="all" data-track="builds_filter_all" data-track-pos="builds_page">All</button>
+      <button type="button" class="filter-btn" aria-pressed="false" data-filter-btn="projects" data-track="builds_filter_projects" data-track-pos="builds_page">Projects</button>
+      <button type="button" class="filter-btn" aria-pressed="false" data-filter-btn="automations" data-track="builds_filter_automations" data-track-pos="builds_page">Automations</button>
+      <button type="button" class="filter-btn" aria-pressed="false" data-filter-btn="ai" data-track="builds_filter_ai" data-track-pos="builds_page">AI software</button>
     </div>
+    <p class="sr-only" aria-live="polite" data-filter-status></p>
+    <div class="build-list">
+      <a class="shot-card reveal" data-cat="projects" href="https://campaignsql-lab.vercel.app/welcome?utm_source=datawithejaz.com&amp;utm_medium=referral&amp;utm_campaign=builds_page&amp;utm_content=campaignsql_lab" rel="noopener" data-track="campaignsql_lab" data-track-pos="builds_page">
+        <img src="/assets/images/site/build-campaignsql-lab.webp" width="960" height="600" loading="lazy" alt="Screenshot of CampaignSQL Lab: a funnel query and its result">
+        <div class="shot-body"><p class="kind">Project</p><h2>CampaignSQL Lab</h2><p>A practice lab for the SQL marketing analysts write: campaigns, funnels, cohorts.</p><span class="go">campaignsql-lab.vercel.app</span></div>
+      </a>
+      <a class="shot-card reveal" data-cat="automations" href="https://github.com/datawithejaz/luma-monitor" rel="noopener" data-track="luma_monitor" data-track-pos="builds_page">
+        <img src="/assets/images/site/build-luma-monitor.webp" width="960" height="600" loading="lazy" alt="Diagram of the Lu.ma event monitor: fetch, filter, diff, email, save">
+        <div class="shot-body"><p class="kind">Automation</p><h2>Lu.ma event monitor</h2><p>Emails me the moment a London tech event I care about is announced.</p><span class="go">github.com/datawithejaz/luma-monitor</span></div>
+      </a>
+      <article class="shot-card reveal" data-cat="automations">
+        <img src="/assets/images/site/build-commerce-dashboard.webp" width="960" height="600" loading="lazy" alt="Screenshot of the commerce dashboard, with the client name and every figure blurred">
+        <div class="shot-body"><p class="kind">Automation for a Pakistani e-commerce brand</p><h2>Commerce performance dashboard</h2><p>Shopify, Meta, Instagram, Google Analytics, Clarity and the delivery app in one dashboard, from ad click to delivered order.</p><span class="go">Client work</span></div>
+      </article>
+      <article class="shot-card reveal" data-cat="ai">
+        <img src="/assets/images/site/build-meta-ads-desk.webp" width="960" height="600" loading="lazy" alt="Diagram of the Meta ads research desk: search, save, review, compare, note">
+        <div class="shot-body"><p class="kind">AI software</p><h2>Meta ads research desk</h2><p>A private desk for studying competitors' Meta ads side by side.</p><span class="go">Private app</span></div>
+      </article>
+      <article class="shot-card reveal" data-cat="automations">
+        <img src="/assets/images/site/build-lead-sync.webp" width="960" height="600" loading="lazy" alt="Diagram of the lead sync: poll, filter, assign by round robin, alert, log">
+        <div class="shot-body"><p class="kind">Automation for a Dubai property agency</p><h2>Meta lead sync</h2><p>New Meta leads land in one sheet, get screened, and go to the next salesperson in turn.</p><span class="go">Client work, Google Apps Script</span></div>
+      </article>
+      <article class="shot-card reveal" data-cat="automations">
+        <img src="/assets/images/site/build-meta-shopify.webp" width="960" height="600" loading="lazy" alt="Diagram of the weekly tracker: spend, sales, convert, match, flag">
+        <div class="shot-body"><p class="kind">Automation for a Pakistani fashion brand</p><h2>Meta vs Shopify tracker</h2><p>Matches weekly ad spend to shop sales across two stores and two currencies.</p><span class="go">Client work</span></div>
+      </article>
+      <article class="shot-card reveal" data-cat="automations">
+        <img src="/assets/images/site/build-klaviyo.webp" width="960" height="600" loading="lazy" alt="Diagram of the campaign builder: read, fetch, build, copy, hold as drafts">
+        <div class="shot-body"><p class="kind">Automation for a Pakistani fashion brand</p><h2>Klaviyo campaign builder</h2><p>Turns an email calendar in Google Sheets into Klaviyo drafts, in two accounts at once.</p><span class="go">Client work</span></div>
+      </article>
+      <a class="shot-card reveal" data-cat="projects" href="https://london-venues.vercel.app/?utm_source=datawithejaz.com&amp;utm_medium=referral&amp;utm_campaign=builds_page&amp;utm_content=london_stack" rel="noopener" data-track="london_stack" data-track-pos="builds_page">
+        <img src="/assets/images/site/build-london-stack.webp" width="960" height="600" loading="lazy" alt="Screenshot of The London Stack">
+        <div class="shot-body"><p class="kind">Project</p><h2>The London Stack</h2><p>The London venues where I go to tech events, on a 3D map at golden hour.</p><span class="go">london-venues.vercel.app</span></div>
+      </a>
+      <article class="shot-card reveal" data-cat="ai">
+        <img src="/assets/images/site/build-meta-mcp.webp" width="960" height="600" loading="lazy" alt="Diagram of the read-only connector: ask, query, calculate, flag, answer">
+        <div class="shot-body"><p class="kind">AI software for a Pakistani fashion brand</p><h2>Meta Ads connector for Claude</h2><p>Lets Claude answer questions about a Meta ad account, without changing anything in it.</p><span class="go">Client work, read only</span></div>
+      </article>
+      <article class="shot-card reveal" data-cat="automations">
+        <img src="/assets/images/site/build-crm-dashboard.webp" width="960" height="600" loading="lazy" alt="Diagram of the pipeline dashboard: pull, join, stage, report, check">
+        <div class="shot-body"><p class="kind">Automation for a Pakistani property developer</p><h2>Sales pipeline dashboard</h2><p>Puts ad leads and the sales pipeline in one sheet, from form fill to the last stage.</p><span class="go">Client work, Google Sheets</span></div>
+      </article>
+      <article class="shot-card reveal" data-cat="automations">
+        <img src="/assets/images/site/build-weekly-update.webp" width="960" height="600" loading="lazy" alt="Diagram of the weekly update: pull, split, compare, flag, publish">
+        <div class="shot-body"><p class="kind">Automation for a Dubai property agency</p><h2>Weekly performance update</h2><p>Pulls last week's Meta results, splits them by lead pool and writes up what to fix.</p><span class="go">Client work</span></div>
+      </article>
+      <a class="shot-card reveal" data-cat="projects" href="https://londonscammap.vercel.app/?utm_source=datawithejaz.com&amp;utm_medium=referral&amp;utm_campaign=builds_page&amp;utm_content=london_scammap" rel="noopener" data-track="london_scammap" data-track-pos="builds_page">
+        <img src="/assets/images/site/build-scammap.webp" width="960" height="600" loading="lazy" alt="Screenshot of London ScamMap: scam hotspots over central London">
+        <div class="shot-body"><p class="kind">Project</p><h2>London ScamMap</h2><p>A hackathon build: open crime data and scam reports on a live map of London.</p><span class="go">londonscammap.vercel.app</span></div>
+      </a>
+      <a class="shot-card reveal" data-cat="ai" href="https://zymix-cursor.vercel.app/?utm_source=datawithejaz.com&amp;utm_medium=referral&amp;utm_campaign=builds_page&amp;utm_content=coordination_wizard" rel="noopener" data-track="coordination_wizard" data-track-pos="builds_page">
+        <img src="/assets/images/site/build-coordination-wizard.webp" width="960" height="600" loading="lazy" alt="Screenshot of the Coordination Wizard: choose the plan, the area and the budget">
+        <div class="shot-body"><p class="kind">AI software</p><h2>Coordination Wizard</h2><p>A VibeHack London build: a group chat helper that turns a long debate into one decision.</p><span class="go">zymix-cursor.vercel.app</span></div>
+      </a>
+      <article class="shot-card reveal" data-cat="ai">
+        <img src="/assets/images/site/build-contentradar.webp" width="960" height="600" loading="lazy" alt="Diagram of ContentRadar: read, score, research, draft">
+        <div class="shot-body"><p class="kind">AI software</p><h2>ContentRadar</h2><p>Reads my newsletters and feeds, ranks the topics worth covering and drafts scripts.</p><span class="go">Private app</span></div>
+      </article>
+      <a class="shot-card reveal" data-cat="projects" href="https://london-3d.vercel.app/?utm_source=datawithejaz.com&amp;utm_medium=referral&amp;utm_campaign=builds_page&amp;utm_content=london_3d" rel="noopener" data-track="london_3d" data-track-pos="builds_page">
+        <img src="/assets/images/site/build-london-3d.webp" width="960" height="600" loading="lazy" alt="Screenshot of London in 3D">
+        <div class="shot-body"><p class="kind">Project</p><h2>London in 3D</h2><p>An interactive 3D map of London's landmarks.</p><span class="go">london-3d.vercel.app</span></div>
+      </a>
+      <a class="shot-card reveal" data-cat="projects" href="https://mind-the-map-london.vercel.app/?utm_source=datawithejaz.com&amp;utm_medium=referral&amp;utm_campaign=builds_page&amp;utm_content=mind_the_map" rel="noopener" data-track="mind_the_map" data-track-pos="builds_page">
+        <img src="/assets/images/site/build-mind-the-map.webp" width="960" height="600" loading="lazy" alt="Screenshot of Mind the Map">
+        <div class="shot-body"><p class="kind">Project</p><h2>Mind the Map</h2><p>A London driving game.</p><span class="go">mind-the-map-london.vercel.app</span></div>
+      </a>
+      <a class="shot-card reveal" data-cat="projects" href="https://museum-of-ai-hype.vercel.app/?utm_source=datawithejaz.com&amp;utm_medium=referral&amp;utm_campaign=builds_page&amp;utm_content=museum_of_ai_hype" rel="noopener" data-track="museum_of_ai_hype" data-track-pos="builds_page">
+        <img src="/assets/images/site/build-museum-of-ai-hype.webp" width="960" height="600" loading="lazy" alt="Screenshot of Museum of AI Hype">
+        <div class="shot-body"><p class="kind">Project</p><h2>Museum of AI Hype</h2><p>A walk-through 3D gallery of AI marketing myths.</p><span class="go">museum-of-ai-hype.vercel.app</span></div>
+      </a>
+      <article class="shot-card reveal" data-cat="ai">
+        <img src="/assets/images/site/build-polifortech.webp" width="960" height="600" loading="lazy" alt="Diagram of PoliForTech: sync, score, tailor, track">
+        <div class="shot-body"><p class="kind">AI software</p><h2>PoliForTech</h2><p>An AI assistant that scores job ads against a profile and drafts tailored applications.</p><span class="go">Private app</span></div>
+      </article>
+    </div>
+    <p class="build-note">Client work names the industry only. Private apps and client builds have no public link.</p>
   </div>
 </section>
 

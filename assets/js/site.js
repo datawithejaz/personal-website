@@ -1,6 +1,6 @@
 // datawithejaz.com site script (v9 build, December 2026).
 // 1. Scroll reveal  2. Status strip auto-hide  3. Invite form  4. Copy buttons
-// 5. Click tracking (GA4 events, only after cookie consent)
+// 5. Click tracking (GA4 events, only after cookie consent)  6. Builds filter tabs
 (function () {
   'use strict';
 
@@ -131,4 +131,30 @@
       el.getAttribute('href') || window.location.pathname
     );
   });
+
+  // ---------- 6. Builds filter tabs ----------
+  // <div data-filter hidden> holds buttons with data-filter-btn="all|projects|...".
+  // Cards carry data-cat. The tabs start hidden, so without JavaScript every
+  // card shows; here we reveal the tabs and hide cards outside the chosen type.
+  var filter = document.querySelector('[data-filter]');
+  if (filter) {
+    var buttons = filter.querySelectorAll('[data-filter-btn]');
+    var cards = document.querySelectorAll('.build-list [data-cat]');
+    var status = document.querySelector('[data-filter-status]');
+    filter.hidden = false;
+    buttons.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var cat = btn.getAttribute('data-filter-btn');
+        var shown = 0;
+        buttons.forEach(function (b) { b.setAttribute('aria-pressed', b === btn ? 'true' : 'false'); });
+        cards.forEach(function (card) {
+          var match = cat === 'all' || card.getAttribute('data-cat') === cat;
+          card.hidden = !match;
+          if (match) { shown++; card.classList.add('in'); }   // skip the fade so cards don't flash in
+        });
+        // Read out the result for screen reader users
+        if (status) status.textContent = 'Showing ' + shown + ' of ' + cards.length + ' builds' + (cat === 'all' ? '' : ': ' + btn.textContent.trim());
+      });
+    });
+  }
 })();
