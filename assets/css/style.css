@@ -333,7 +333,9 @@ a.bcard .go::after { content: " \2192"; }
 .rooms .pc-cafe { display: flex; flex-direction: column; justify-content: flex-end; }
 .rooms .pc-cafe h3 { font-size: 1.45rem; margin-top: 28px; }
 .rooms .pc img { aspect-ratio: 4 / 3; }
-@media (min-width: 720px) { .rooms { grid-template-columns: repeat(3, 1fr); gap: 28px; align-items: start; } }
+/* Four event cards: two a row on tablets, four a row on wide screens */
+@media (min-width: 720px) { .rooms { grid-template-columns: repeat(2, 1fr); gap: 34px 28px; align-items: start; } }
+@media (min-width: 1040px) { .rooms { grid-template-columns: repeat(4, 1fr); gap: 22px; } .rooms .pc figcaption strong { font-size: 1.05rem; } }
 .ticker { margin-top: 44px; }
 
 /* Talks in full (speaking page) */
@@ -351,9 +353,25 @@ a.bcard .go::after { content: " \2192"; }
 .slot-watch::after { content: " \2192"; }
 .slot-watch:hover { color: #fff; }
 
-.stage-photo { margin-top: 40px; }
-.stage-photo img { width: 100%; border-radius: var(--radius); border: 2px solid #fff; aspect-ratio: 16 / 10; object-fit: cover; }
-.stage-photo figcaption { margin-top: 10px; font: 500 .8rem/1.4 var(--mono); color: #D6D3CB; }
+/* Speaking photo gallery: one column on phones, two on tablets,
+   three on desktop with the first photo shown large (2 x 2 cells). */
+.stage-grid { margin-top: 40px; display: grid; gap: 22px 18px; }
+.stage-shot { margin: 0; display: flex; flex-direction: column; min-width: 0; }
+.stage-shot img { width: 100%; height: auto; border-radius: var(--radius); border: 2px solid #fff; aspect-ratio: 4 / 3; object-fit: cover; }
+.stage-shot img.pos-top { object-position: 50% 30%; } /* portrait photo: keep the speaker in frame */
+.stage-lead img { object-position: 85% 50%; } /* speaker stands at the right edge of this photo */
+.stage-shot figcaption { margin-top: 10px; font: 500 .8rem/1.4 var(--mono); color: #D6D3CB; }
+@media (min-width: 620px) {
+  .stage-grid { grid-template-columns: repeat(2, 1fr); }
+  .stage-lead { grid-column: 1 / -1; }
+  .stage-lead img { aspect-ratio: 16 / 9; }
+}
+@media (min-width: 960px) {
+  .stage-grid { grid-template-columns: repeat(3, 1fr); }
+  .stage-lead { grid-column: span 2; grid-row: span 2; }
+  /* lead photo stretches to the height of the two photos beside it */
+  .stage-lead img { aspect-ratio: auto; flex: 1; min-height: 0; height: 0; }
+}
 
 /* Invite form */
 .invite { background: var(--cobalt); color: #fff; padding-block: 72px; }
@@ -473,6 +491,11 @@ a.shot-card .go::after { content: " \2192"; }
 .bento.three .t-no { font-size: clamp(3rem, 7vw, 4.4rem); }
 @media (min-width: 720px) { .build-grid.three-up { grid-template-columns: repeat(3, 1fr); } }
 @media (min-width: 720px) { .rooms .pc { align-self: stretch; } }
+/* Community page: newest event runs full width; photo on the blue Cafe Compute card */
+@media (min-width: 720px) { .comm-cards .comm-wide { grid-column: 1 / -1; } }
+.comm-cards .pc-cafe img { aspect-ratio: 3 / 2; border: 2px solid #fff; }
+.comm-cards .pc-cafe h3 { margin-top: 20px; }
+.pos-low { object-position: 50% 78%; } /* tall photo: keep the audience and screen in frame */
 .shot-card { align-content: start; } .shot-card.static .shot-body { align-content: start; }
 .form[hidden] { display: none; }
 
