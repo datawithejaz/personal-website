@@ -190,7 +190,7 @@ h3 { font-weight: 700; letter-spacing: -.015em; line-height: 1.15; }
 .story-tag { font: 500 .8rem/1 var(--mono); text-transform: uppercase; letter-spacing: .08em; color: var(--coral-deep); margin-bottom: 14px; }
 .story h3 { font-size: clamp(1.8rem, 5.4vw, 2.6rem); line-height: 1.05; letter-spacing: -.025em; margin-bottom: 22px; }
 .story p { font-size: 1.15rem; margin-bottom: 16px; }
-/* Karachi study circle stat row: four small number cards in a 2x2 grid */
+/* Karachi study circle stats band: three big number cards, stacked on mobile */
 .circle-stats { list-style: none; padding: 0; margin: clamp(44px, 7vw, 80px) 0 0; display: grid; gap: 18px; }
 .circle-stats li { display: flex; align-items: baseline; gap: 16px; padding: 22px 24px; border: 2px solid var(--ink); border-radius: var(--radius); background: var(--paper); box-shadow: 6px 6px 0 var(--ink); }
 .circle-stats li:nth-child(1) { background: var(--coral); }
