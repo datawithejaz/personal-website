@@ -483,7 +483,7 @@ a.shot-card .go::after { content: " \2192"; }
 .kit-photo { display: grid; gap: 16px; align-items: center; }
 .kit-photo img { width: 200px; border-radius: 14px; border: 2px solid var(--ink); }
 .kit-links { display: flex; flex-wrap: wrap; gap: 8px 18px; }
-.kit-links a, .kit-block a { color: var(--cobalt); text-underline-offset: 3px; }
+.kit-links a:not(.btn), .kit-block a:not(.btn) { color: var(--cobalt); text-underline-offset: 3px; }
 @media (min-width: 720px) { .kit-photo { grid-template-columns: 200px 1fr; } }
 
 /* Fixes after the first desktop review */
