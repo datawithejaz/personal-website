@@ -1,6 +1,6 @@
 // datawithejaz.com site script (v9 build, December 2026).
 // 1. Scroll reveal  2. Status strip auto-hide  3. Invite form  4. Copy buttons
-// 5. Click tracking (GA4 events, only after cookie consent)  6. Builds filter tabs
+// 5. Click tracking (GA4 events, only after cookie consent; every link)  6. Builds filter tabs
 (function () {
   'use strict';
 
@@ -120,16 +120,97 @@
   });
 
   // ---------- 5. Click tracking ----------
-  // Any element with data-track="name" (and data-track-pos="where on the page")
-  // sends a key_link_click event. One listener covers every page.
+  // One listener covers every page.
+  // a) Elements with data-track="name" (and data-track-pos="where") send
+  //    key_link_click with those values: the hand-picked key links.
+  // b) Every other link or button is tracked automatically:
+  //    - links to this site send internal_link_click
+  //    - links to other sites send key_link_click
+  //    with a name taken from the link text and a position worked out from
+  //    the page and the part of the page (nav, footer or the section).
+  // No UTM tags on internal links: they would restart the GA4 session.
+
+  // "Invite me to speak" -> "invite_me_to_speak" (GA4 values stay short)
+  function slug(text) {
+    return (text || '').toLowerCase().replace(/[^a-z0-9]+/g, '_').replace(/^_+|_+$/g, '').slice(0, 40);
+  }
+
+  // Page name: <body data-page="404"> wins, else the first folder ("/speaking/" -> "speaking"), else "home"
+  function pageName() {
+    var fromBody = document.body.getAttribute('data-page');
+    if (fromBody) return fromBody;
+    var first = window.location.pathname.split('/').filter(Boolean)[0] || '';
+    return slug(first.replace(/\.html$/, '')) || 'home';
+  }
+
+  // Part of the page the element sits in: nav, footer, or the section's id or heading id
+  function partName(el) {
+    if (el.closest('header.nav, header.site-header, nav')) return 'nav';
+    if (el.closest('footer')) return 'footer';
+    var sec = el.closest('section');
+    if (!sec) return 'main';
+    var label = sec.id ||
+      (sec.getAttribute('aria-labelledby') || '').replace(/-(title|h)$/, '') ||
+      sec.getAttribute('aria-label') ||
+      sec.classList[0];
+    return slug(label) || 'main';
+  }
+
   document.addEventListener('click', function (e) {
-    var el = e.target.closest ? e.target.closest('[data-track]') : null;
+    if (!e.target.closest) return;
+
+    // a) Hand-tagged key links
+    var tagged = e.target.closest('[data-track]');
+    if (tagged) {
+      track(
+        tagged.getAttribute('data-track'),
+        tagged.getAttribute('data-track-pos'),
+        tagged.getAttribute('href') || window.location.pathname
+      );
+      return;
+    }
+
+    // b) Everything else
+    var el = e.target.closest('a[href], button');
     if (!el) return;
-    track(
-      el.getAttribute('data-track'),
-      el.getAttribute('data-track-pos'),
-      el.getAttribute('href') || window.location.pathname
-    );
+    // Skipped on purpose: skip link and other in-page jumps, the cookie
+    // banner and its footer button, form submit (the send is tracked on success)
+    var href = el.getAttribute('href') || '';
+    if (href.charAt(0) === '#') return;
+    if (el.closest('.cc, [data-cookie-settings]')) return;
+    if (el.tagName === 'BUTTON' && el.type === 'submit') return;
+
+    var name = slug(el.getAttribute('aria-label') || el.textContent) || 'unnamed';
+    var position = pageName() + '_' + partName(el);
+
+    if (el.tagName === 'A') {
+      var url = new URL(href, window.location.href);
+      if (url.protocol === 'mailto:' || url.protocol === 'tel:') {
+        track(name, position, url.protocol);   // never send the address itself: GA4 bans personal data
+        return;
+      }
+      if (url.hostname !== window.location.hostname) {
+        track(name, position, url.href);   // outbound link with no tag
+        return;
+      }
+      if (typeof window.dweTrack === 'function') {
+        window.dweTrack('internal_link_click', {
+          link_name: name,
+          link_position: position,
+          link_url: url.pathname + url.hash   // query string left off
+        });
+      }
+      return;
+    }
+
+    // Buttons with no tag (none today; covers ones added later)
+    if (typeof window.dweTrack === 'function') {
+      window.dweTrack('internal_link_click', {
+        link_name: name,
+        link_position: position,
+        link_url: window.location.pathname
+      });
+    }
   });
 
   // ---------- 6. Builds filter tabs ----------
